@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 
 import java.util.Base64;
+import java.util.Map;
 
 @Service
 @Slf4j
@@ -28,7 +29,19 @@ public class TossPaymentsApiClient {
         String auth = createAuthHeader();
         log.info("토스페이먼츠 결제 승인 요청 시작 - Payment Key: {}, Order ID: {}", paymentKey, orderId);
         try {
-
+            TossPaymentResponse response = webClient.post()
+                    .uri("/payments/confirm")
+                    .header(HttpHeaders.AUTHORIZATION, auth)
+                    .bodyValue(Map.of(
+                            "paymentKey", paymentKey,
+                            "orderId", orderId,
+                            "amount", amount
+                    ))
+                    .retrieve()
+                    .bodyToMono(TossPaymentResponse.class)
+                    .block();
+            log.info("토스페이먼츠 결제 승인 성공: {}", response);
+            return response;
         } catch (Exception e) {
             log.error("토스페이먼츠 API 호출 실패: {}", e.getMessage());
             throw new RuntimeException("결제 승인 API 호출 실패: " + e.getMessage());

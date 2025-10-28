@@ -1,7 +1,7 @@
 spring:
   datasource:
     url: jdbc:h2:mem:testdb
-    driver-class-name: org.h2.driver
+    driver-class-name: org.h2.Driver
     username: sa
     password:
 
@@ -10,10 +10,10 @@ spring:
       ddl-auto: create-drop
     show-sql: true
 
-# Toss Payments Settings
+# 토스페이먼츠 설정
 toss:
   payments:
-    client-key: test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm
-    secret-key: test_gsk_docs_OaPz8L5KdmQXkzRz3y47BMw6
+    client-key: test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm  # 테스트용 공개키
+    secret-key: test_gsk_docs_OaPz8L5KdmQXkzRz3y47BMw6  # 테스트용 비밀키
     api:
       base-url: https://api.tosspayments.com/v1
